@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { classifySentiment } from "@/lib/sentiment";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -80,13 +81,10 @@ export async function GET(req: Request) {
         if (p.label === "NEGATIVE") negativeScore = p.score;
       });
     
-      if (positiveScore > 0.7) {
-        sentimentClassification = "positive";
-      } else if (negativeScore > 0.7) {
-        sentimentClassification = "negative";
-      } else {
-        sentimentClassification = "mixed";
-      }
+      sentimentClassification = classifySentiment(
+        positiveScore,
+        negativeScore
+      );
     
       sentimentSummary = `Audience sentiment appears ${sentimentClassification}. Positive confidence: ${positiveScore.toFixed(
         2
