@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Movie Insight Builder
 
-## Getting Started
+A full-stack AI-powered web application that allows users to enter an IMDb movie ID and retrieve detailed movie insights along with AI-based audience sentiment analysis.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Fetch movie title and poster
+- Display cast list
+- Show release year and IMDb rating
+- Display plot summary
+- Retrieve audience reviews from TMDB
+- Generate AI-based sentiment summary
+- Classify overall sentiment (positive / mixed / negative)
+- Responsive design (desktop + mobile)
+- Basic IMDb ID validation
+- Live deployment via Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Tech Stack
 
-## Learn More
+- Frontend: Next.js (App Router)
+- Styling: Tailwind CSS
+- Backend: Next.js API Routes
+- Movie Metadata: OMDb API
+- Reviews Source: TMDB API
+- Sentiment Analysis: Hugging Face Inference API
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧠 Sentiment Analysis Approach
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Fetch up to 5 audience reviews from TMDB.
+2. Combine review text (trimmed to avoid large payloads).
+3. Send text to Hugging Face sentiment model:
+   `distilbert-base-uncased-finetuned-sst-2-english`
+4. Extract POSITIVE and NEGATIVE confidence scores.
+5. Classify:
+   - Positive → if positive score > 0.7
+   - Negative → if negative score > 0.7
+   - Mixed → otherwise
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Local Setup Instructions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone repository:
+
+   git clone <repository-url>
+
+2. Install dependencies:
+
+   npm install
+
+3. Create a `.env.local` file in the root directory:
+
+   OMDB_API_KEY=your_key  
+   TMDB_API_KEY=your_key  
+   HUGGINGFACE_API_KEY=your_token  
+
+4. Run locally:
+
+   npm run dev
+
+---
+
+## 🌐 Live Demo
+
+Deployed using Vercel.
